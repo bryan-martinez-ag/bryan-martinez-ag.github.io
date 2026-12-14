@@ -55,7 +55,7 @@ nav.top a{background:linear-gradient(currentColor,currentColor) left bottom/0 1p
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 </style>
 <script>
-if(/github\.io$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://bm43126789.goatcounter.com/count';g.dataset.goatcounterSettings='{"no_onload":true}';g.onload=()=>{try{window.goatcounter.count()}finally{if(location.search)history.replaceState(null,'',location.pathname+location.hash)}};document.head.appendChild(g)}
+if(/github\.io$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://bm43126789.goatcounter.com/count';g.dataset.goatcounterSettings='{"no_onload":true}';g.onload=()=>{try{window.goatcounter.count({path:location.host+location.pathname})}finally{if(location.search)history.replaceState(null,'',location.pathname+location.hash)}};document.head.appendChild(g)}
 </script>
 </head>
 <body>
