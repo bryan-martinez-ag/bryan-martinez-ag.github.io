@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07130d">
+<title>Bryan Martínez portfolio</title>
+<meta name="description" content="Portfolio of Bryan Martínez Aguilar, mechanical and embedded electronics engineer: custom PCBs, avionics boards and firmware, with medical device experience under ISO 13485.">
+<link rel="canonical" href="https://bryan-martinez-ag.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bryan-martinez-ag.github.io/">
+<meta property="og:title" content="Bryan Martínez Aguilar, mechanical and embedded electronics engineer">
+<meta property="og:description" content="Custom PCBs, avionics boards and firmware, plus ISO 13485 medical device work.">
+<meta property="og:image" content="https://bryan-martinez-ag.github.io/images/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--soft:light-dark(#4a5550,#a9bdb1);--g:#00a862;--mist:light-dark(#eafaf2,#0d2117);--line:light-dark(#d6e6dc,#1d3527);--card:light-dark(#fff,#0b1a12);--on:#04140c;--shade:rgba(4,20,12,.45);--disp:"Space Grotesk",Inter,sans-serif;--frame:#050807;--cap:#c8d3cc;--render:#333333;--night:#0b1a12;--nink:#e8f3ec;--nsoft:#a9bdb1;--nline:#1d3527;--body:Inter,sans-serif;--tint:rgba(0,168,98,.08);--edge:light-dark(rgba(4,20,12,.08),rgba(255,255,255,.08))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+p{max-width:68ch}
+a:active{opacity:.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--ease:cubic-bezier(0.23,1,0.32,1)}
+h1,h2,h3{letter-spacing:-0.02em}
+::selection{background:var(--g);color:var(--on)}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:4px}
+.hero :focus-visible,.contact :focus-visible{outline-color:var(--on)}
+html{scrollbar-color:var(--g) transparent}
+a{text-underline-offset:3px}
+.specs,.rfacts,.job .when{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--on);color:var(--on);text-decoration:none;font-weight:600;transition:transform 160ms var(--ease),background-color 200ms ease,color 200ms ease}
+.btn.pri{background:var(--on);color:var(--g)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--on);color:var(--g)}}
+.btn:active,.lnk:active{transform:scale(0.97)}
+.lnk{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;color:var(--on);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;transition:transform 160ms var(--ease)}
+figure img{transition:transform 300ms var(--ease)}
+@media (hover:hover) and (pointer:fine){figure:hover img,.pic:hover img{transform:scale(1.025)}}
+.pic img{transition:transform 300ms var(--ease)}
+nav.top a{background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size 200ms var(--ease),color 200ms ease}
+@media (hover:hover) and (pointer:fine){nav.top a:hover{background-size:100% 1px}}
+[data-enter] .wrap>*{animation:rise 600ms var(--ease) both}
+[data-enter] .wrap>*:nth-child(2){animation-delay:90ms}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+</style>
+<script>
+if(/github\.io$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://bm43126789.goatcounter.com/count';g.dataset.goatcounterSettings='{"no_onload":true}';g.onload=()=>{try{window.goatcounter.count()}finally{if(location.search)history.replaceState(null,'',location.pathname+location.hash)}};document.head.appendChild(g)}
+</script>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top{padding-inline:max(5vw,16px)}
+nav.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px 0}
+nav.top b{font-family:var(--disp);font-weight:700;margin-right:auto}
+nav.top a{text-decoration:none;color:var(--soft);padding:12px 0}
+nav.top a:focus-visible,nav.top a:active{color:var(--g)}
+@media (hover:hover) and (pointer:fine){nav.top a:hover{color:var(--g)}}
+@media(max-width:600px){nav.top b{flex-basis:100%}nav.top .wrap{gap:0 16px}nav.top a{padding:8px 0}}
+</style>
+<nav class="top"><div class="wrap"><b>Bryan Martínez Aguilar</b><a class="mpill mailico" data-goatcounter-click="email-top" href="mailto:bryan.2001.mag@gmail.com">Email</a><a href="#featured">ARLISS</a><a href="#projects">Projects</a><a href="#work">Experience</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{background:var(--g);color:var(--on);min-height:calc(100svh - 76px);display:grid;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.hero p{font-size:17px;max-width:34em;margin:16px 0 0}
+.hpic{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 24px 48px -16px var(--shade)}
+.hpic img{display:block;width:100%;height:auto}
+.acts{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:32px}
+.acts .btn:not(.pri){padding:0 20px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band" data-enter><div class="wrap">
+  <div>
+    <h1>Mechanical and embedded electronics engineer</h1>
+    <p>Five years of PCBs, firmware and mechanisms, plus ISO 13485 medical work.</p>
+    <div class="acts"><a class="btn pri" href="#featured">See the boards</a><a class="btn mailico" data-goatcounter-click="email-hero" href="mailto:bryan.2001.mag@gmail.com">Email me</a><a class="btn cvico" data-goatcounter-click="cv-hero" href="Bryan_Martinez_Aguilar_CV.pdf" download>CV (PDF)</a></div>
+  </div>
+  <figure class="hpic"><img src="images/arliss-2025-mission-controller-photo.jpg" width="1400" height="1050" fetchpriority="high" alt="The assembled ARLISS 2025 mission controller: blue PCB with the Seeed Wio-E5 LoRa module, U.FL connector, buzzer, JST connectors and a green pyro power terminal"></figure>
+</div></header>
+
+<style>
+.kick{margin:0 0 8px;font-family:var(--disp);font-weight:700;font-size:17px;color:var(--g)}
+.rover .kick{color:var(--g)}
+.grp{font-size:24px;margin:40px 0 16px}
+.feat h2,.sec h2{font-size:clamp(30px,4vw,42px)}
+.sec h2{margin-bottom:24px}
+.feat .lead{color:var(--soft);max-width:46em;margin:12px 0 28px}
+.feat .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:760px){.feat .grid{grid-template-columns:minmax(0,1fr)}}
+.chain{display:grid;gap:12px;align-content:start}
+.chain .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.node{background:var(--mist);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:15px}
+.node.hot{background:var(--g);color:var(--on);border-color:var(--g);font-weight:600}
+.arrow{color:var(--g);font-weight:700}
+.chain h3{font-size:18px;margin-top:12px}
+.specs{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.specs li{border-top:1px solid var(--line);padding-top:12px}
+.specs b{display:block;font-family:var(--disp);font-size:17px}
+.render{margin:24px 0 0;background:var(--frame);border-radius:12px;overflow:hidden}
+.render img{display:block;width:100%;height:auto}
+.render.tall img{aspect-ratio:4/5;object-fit:cover}
+.photo{border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--soft);font-size:14px;min-height:140px;text-align:center;padding:12px;background:var(--mist)}
+</style>
+<section id="featured" class="feat band"><div class="wrap">
+  <p class="kick">ARLISS 2025 · Drone</p>
+  <h2>Mission controller board</h2>
+  <p class="lead">The custom board inside El Yigüirro, the UCR Aerospace Group drone at ARLISS 2025 in Nevada. Released from a rocket at 3 to 4 km, it lands under a parachute and flies a simulated mountain rescue with no commands from the ground, using the heart rate and SpO2 sensor to check on a trapped person. I led the design.</p>
+  <div class="grid">
+    <div class="chain">
+      <h3>Power and signal path</h3>
+      <div class="row"><span class="node">Battery</span><span class="arrow">→</span><span class="node">Buck-boost</span><span class="arrow">→</span><span class="node">3.3 V</span><span class="arrow">→</span><span class="node">LDO</span><span class="arrow">→</span><span class="node hot">1.8 V sensor core</span></div>
+      <div class="row"><span class="node">RP2040</span><span class="arrow">↔</span><span class="node">Level shifter</span><span class="arrow">↔</span><span class="node hot">Heart rate sensor</span></div>
+      <figure class="render tall"><img src="images/arliss-2025-drone.jpg" width="1050" height="1400" loading="lazy" alt="The ARLISS 2025 drone El Yigüirro held in a hand: carbon arms, four motors, a GPS module and the flight electronics stack"></figure>
+    </div>
+    <div>
+      <details class="more" open><summary>Board specs <span class="n">5 items</span><span class="act" aria-hidden="true"></span></summary>
+      <ul class="specs">
+        <li><b>Biosensor</b>MAX30102 optical PPG sensor for heart rate and SpO2, with its core on a separate 1.8 V rail and the LEDs on 3.3 V. I wrote the sensor firmware.</li>
+        <li><b>Sensors</b>LSM6DSO32 IMU (±32 g), BMP388 barometer, LTR-303ALS ambient light sensor.</li>
+        <li><b>Telemetry and logging</b>Seeed Wio-E5 LoRa module on a U.FL connector, and SD NAND logging. For team telemetry I used a VNA to choose and adjust the antennas.</li>
+        <li><b>Outputs</b>Two MOSFET pyro channels with voltage sense, servo output, buzzer.</li>
+        <li><b>Airframe</b>Foldable frame with a mechanism that unfolds it. I co-designed the frame.</li>
+      </ul></details>
+      <div class="outcome lite"><b>Results</b>Heart rate within 2 bpm of a smartwatch on the bench, and 12 km of range for the drone. One fab run produced five boards.</div>
+      <figure class="render tall"><img src="images/arliss-2025-board-batch.jpg" width="1050" height="1400" loading="lazy" alt="Five assembled blue mission controller boards still in their fab panels, each with a serial number, before the LoRa modules were fitted"></figure>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.rover{background:var(--night);color:var(--nink)}
+.rover h2{font-size:clamp(30px,4vw,42px)}
+.rover .lead{color:var(--nsoft);max-width:62ch;margin:12px 0 28px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.shot{margin:0;border-radius:12px;overflow:hidden;background:var(--frame)}
+.shot img{display:block;width:100%;height:auto}
+.rfacts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rfacts li{border-top:1px solid var(--nline);padding-top:12px}
+.rfacts b{display:block;font-family:var(--disp);font-size:17px}
+.outcome{margin-top:20px;border:1px solid var(--nline);border-radius:12px;padding:16px 20px}
+.outcome b{font-family:var(--disp);display:block;font-size:17px;margin-bottom:4px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.strip img{aspect-ratio:3/4;object-fit:cover}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="rover" class="rover band"><div class="wrap">
+  <p class="kick">ARLISS 2024 · Rover</p>
+  <h2>Rover controller board</h2>
+  <p class="lead">At ARLISS 2024 in the Black Rock Desert, Nevada, the UCR Aerospace Group rover ran on a controller board I designed and assembled myself on a hot plate.</p>
+  <div class="rgrid">
+    <figure class="shot"><img src="images/arliss-2024-rover-wide.jpg" width="1280" height="853" loading="lazy" alt="Small rover with red paddle wheels on the cracked lakebed of the Black Rock Desert, mountains behind"></figure>
+    <div>
+      <details class="more" open><summary>Board specs <span class="n">5 items</span><span class="act" aria-hidden="true"></span></summary>
+      <ul class="rfacts">
+        <li><b>Controller</b>ESP32-S3 with GPS, IMU, magnetometer, barometer, light sensor and microSD logging.</li>
+        <li><b>Drive</b>Two DRV8874 H-bridges limited to 1 A with current feedback, plus wheel encoders.</li>
+        <li><b>Power</b>A 4S pack into two 12 V buck converters with TVS protection and a bypass pad if one fails, and per-cell voltage monitoring through an external ADC.</li>
+        <li><b>Radio</b>My Wio-E5 LoRa adapter on the XBee footprint of the board.</li>
+        <li><b>Weight</b>61 g with radio and GPS fitted.</li>
+      </ul></details>
+      <div class="outcome"><b>Result</b>Drove and navigated well through testing. At the competition it crashed on landing, and the electronics still worked. I had kept every mounting point clear of components so an impact would not crack them.</div>
+    </div>
+  </div>
+  <div class="strip" aria-label="Rover and controller build photos">
+    <figure class="shot"><img src="images/arliss-2024-rover-close.jpg" width="853" height="1280" loading="lazy" alt="Close-up of the rover on cracked ground: red paddle wheels, blue chassis, two gear motors and the battery"></figure>
+    <figure class="shot"><img src="images/rover-controller-placing.jpg" width="1050" height="1400" loading="lazy" alt="Placing a component with tweezers on a bare black controller PCB under a magnifier"></figure>
+    <figure class="shot"><img src="images/rover-controller-hotplate.jpg" width="787" height="1400" loading="lazy" alt="Black controller PCB on a hot plate during reflow"></figure>
+    <figure class="shot"><img src="images/rover-controller-motors.jpg" width="1050" height="1400" loading="lazy" alt="Assembled controller wired to two gear motors with encoders and an XT60 battery lead"></figure>
+  </div>
+</div></section>
+
+<style>
+.sec{background:var(--mist)}
+.sec .lead{color:var(--soft);max-width:46em;margin:12px 0 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:21px}
+.card .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.tag{border-radius:999px;padding:4px 12px;border:1px solid var(--line)}
+.tag.built{background:var(--g);color:var(--on);border-color:var(--g);font-weight:600}
+.tag.design{background:transparent;color:var(--soft)}
+.tag.proto{background:transparent;color:var(--g);border-color:var(--g);font-weight:600}
+.card p{margin:0;font-size:15.5px}
+.card .parts{font-size:14px;color:var(--soft)}
+.pic{aspect-ratio:4/3;border-radius:12px;overflow:hidden;position:relative}
+.pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--edge);pointer-events:none}
+.pic.fit{background:var(--render)}
+.pic.code{background:var(--night);color:var(--nink);display:grid;grid-template-columns:auto 1fr;align-content:center;gap:8px 16px;padding:20px 24px;font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.pic.code .k{color:var(--g)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic.fit img{object-fit:contain}
+.pic.tall{aspect-ratio:3/4;max-width:360px;width:100%;justify-self:center}
+.card.wide.port{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+@media(max-width:760px){.card.wide.port{grid-template-columns:minmax(0,1fr)}}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+.card.wide .txt{display:flex;flex-direction:column;gap:12px}
+@media(max-width:760px){.card.wide{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects" class="sec band"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lead">Grouped by purpose. Each tag shows if it is built, a prototype or in design.</p>
+  <div id="groups"></div>
+</div></section>
+
+<style>
+.work h2{font-size:clamp(30px,4vw,42px)}
+.jobs{display:grid;gap:0;margin-top:24px}
+.job{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 28px;border-top:1px solid var(--line);padding:20px 0}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job h3{font-size:20px}
+.job .when{color:var(--soft);font-size:14px}
+.job p{margin:4px 0 0}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:28px}
+.extra div{background:var(--mist);border-radius:12px;padding:16px 20px}
+.press{margin-top:28px;display:grid;gap:0;max-width:760px}
+.press h3{font-size:20px;margin-bottom:8px}
+.press a{display:block;border-top:1px solid var(--line);padding:12px 32px 12px 0;text-decoration:none;font-family:var(--disp);font-size:18px;position:relative;transition:color 200ms ease}
+.press a .t{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--g) 55%,transparent);text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color 200ms ease}
+.press a::after{content:"";position:absolute;right:4px;top:50%;width:20px;height:20px;transform:translateY(-50%);background:var(--g);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform 200ms var(--ease)}
+.press a:active{opacity:1}.press a:active .t{text-decoration-color:var(--g)}
+@media (hover:hover) and (pointer:fine){.press a:hover .t{text-decoration-color:var(--g)}.press a:hover::after{transform:translate(2px,calc(-50% - 2px))}}
+.press .cite{border-top:1px solid var(--line);padding:12px 0;font-family:var(--disp);font-size:18px}
+.press span:not(.t){display:block;font-family:var(--body);font-size:14px;color:var(--soft)}
+.extra b{font-family:var(--disp);font-size:17px;display:block;margin-bottom:4px}
+</style>
+<section id="work" class="work band"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="jobs" id="jobs"></div>
+  <div class="extra">
+    <div><b>Education</b>B.S. Mechanical Engineering, Universidad de Costa Rica (2025), GPA 8.5/10. Licenciatura in progress, expected 2027.</div>
+    <div><b>Presentations</b>GLOC 2023, Oslo; First and Second Central American Space Congress.</div>
+    <div><b>Certification and languages</b>Level 2 High-Power Rocketry Certification. Amateur radio license, callsign TI4BAM. Spanish (native), English (C1).</div>
+  </div>
+  <div class="press">
+    <h3>Papers</h3>
+    <a href="https://doi.org/10.5281/zenodo.17726233" target="_blank" rel="noopener" data-goatcounter-click="paper-gloc"><span>GLOC 2023, Oslo. First author</span><span class="t">Real-time forest fire monitoring in the Guanacaste Conservation Area: a LoRa-based sensor node system with satellite data integration</span></a>
+    <div class="cite"><span>IAC 2023, Baku. Co-author</span>Adaptative fin structures based on tensegrity according to different flight stages of a model rocket</div>
+  </div>
+  <div class="press">
+    <h3>Press</h3>
+    <a href="https://www.ucr.ac.cr/noticias/2025/10/06/conquistar-el-espacio-es-un-sueno-que-cada-vez-esta-mas-cerca-para-las-personas-que-estudian-en-la-ucr.html" target="_blank" rel="noopener" data-goatcounter-click="press-ucr-2025"><span>UCR Noticias, 6 Oct 2025. Team coverage</span><span class="t">Conquistar el espacio es un sueño que cada vez está más cerca para las personas que estudian en la UCR</span></a>
+    <a href="https://crhoy.com/nacionales/estudiantes-ticos-van-tras-reto-aeroespacial/" target="_blank" rel="noopener" data-goatcounter-click="press-crhoy"><span>CRHoy, 26 Jul 2025</span><span class="t">Pocos recursos, pero con grandes sueños: estudiantes ticos van tras reto aeroespacial</span></a>
+    <a href="https://www.ucr.ac.cr/noticias/2024/10/08/la-ucr-presente-en-el-congreso-espacial-centroamericano.html" target="_blank" rel="noopener" data-goatcounter-click="press-ucr-2024"><span>UCR Noticias, 8 Oct 2024</span><span class="t">La UCR presente en el Congreso Espacial Centroamericano</span></a>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--g);color:var(--on)}
+.contact h2{font-size:clamp(30px,4vw,42px)}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:24px}
+.ways div{border-top:2px solid var(--on);padding-top:12px}
+.ways span{display:block;font-size:14px}
+.ways b,.ways .mail{display:block;font-family:var(--disp);font-size:clamp(18px,2vw,26px);font-weight:700;line-height:1.3;margin-top:4px}
+.ways .mail{white-space:nowrap}
+footer{font-size:14px;color:var(--soft);padding:20px max(5vw,16px)}
+</style>
+<section id="contact" class="contact band"><div class="wrap">
+  <h2>Contact</h2>
+  <div class="ways">
+    <div><span>Email</span><a class="mail mailico" data-goatcounter-click="email-contact" href="mailto:bryan.2001.mag@gmail.com">bryan.2001.mag@gmail.com</a></div>
+    <div><span>CV</span><a class="mail cvico" data-goatcounter-click="cv-contact" href="Bryan_Martinez_Aguilar_CV.pdf" download>Download PDF</a></div>
+    <div><span>Based in</span><b>Heredia, Costa Rica</b></div>
+    <div><span>Looking for</span><b>R&amp;D, embedded hardware, avionics and medical device roles</b></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Bryan Martínez Aguilar · Personal and university projects shown here are independent of any employer.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const projects=[
+ {g:'f',t:'EDF thrust-vector vehicle',who:'Personal',s:'built',wide:1,tall:1,img:'edf-tvc-vehicle.jpg',alt:'Tall blue 3D-printed vehicle frame on carbon rods, with a battery, a black flight computer, a ducted fan at the base and four servos on the exhaust vanes',d:'Ducted-fan vehicle steered by thrust vectoring: four servos move vanes in the fan exhaust. The frame is 3D printed on carbon rods and runs from a 4S pack.',p:'EDF turbine, 4 vane servos, 4S power, 3D-printed frame'},
+ {g:'f',t:'Flight computer 2.0',who:'Personal, Altium',s:'built',img:'rp2040-flight-computer.jpg',alt:'Black flight computer PCB with USB-C, microSD slot, servo headers and three screw terminals',d:'Rocket flight computer with reverse-polarity protection on the main and pyro batteries, resettable fuses on the pyro and servo outputs, ESD-protected USB-C, voltage sensing on both batteries and both pyro channels, and logging to microSD plus a soldered NAND black box. My firmware logs at 200+ Hz.',p:'RP2040, ADXL375 high-g accelerometer, BNO055 IMU, BMP581 altimeter, 2 pyro channels, 6 servo outputs'},
+ {g:'f',t:'BabyVTOL flight computer',who:'Personal',s:'design',img:'babyvtol.jpg',fit:1,alt:'3D render of a purple flight computer board with an RP2350 module, GPS patch antenna, radio module, XT60 battery connector and servo headers',d:'Next flight computer for my EDF thrust-vector vehicle: a 4S input, separate LDO rails for sensors, GPS and radio, servo outputs and current-limited pyro channels.',p:'RP2350, ESP32-C6, GPS, dual IMUs'},
+ {g:'f',t:'Magnetic arming switch',who:'Personal',s:'design',img:'magnetic-arming-switch.jpg',fit:1,alt:'3D render of a small purple arming switch board with BAT+, GND and OUT pads and an arm LED',d:'Arms rocket avionics with a magnet swipe from outside the airframe: north arms, south makes it safe. The state latches, so the magnet comes off after arming, and a solid-state switch has no contacts for launch vibration to open.',p:'Latching magnetic sensing, high-side switch, arm LED, solder pads, no connectors'},
+ {g:'r',t:'Wio-E5 LoRa XBee adapter',who:'Personal',s:'built',img:'lora-xbee-adapter.jpg',alt:'Red adapter board carrying a Seeed Wio-E5 LoRa module with XBee-style pin rows on both sides',d:'Puts a Seeed Wio-E5 LoRa module on the standard XBee footprint, so a board laid out for XBee radios can run LoRa. It carried the radio on the ARLISS 2024 rover controller.',p:'Wio-E5, XBee 20-pin footprint, LED enable jumper'},
+ {g:'r',t:'Balun winder controller',who:'Personal',s:'design',img:'balun-winder-samples.jpg',alt:'Twisted copper wire pair and a balun wound with red enamel wire on a black ferrite rod, both made on a winding machine',d:'Controller for a balun winding machine. The turn count sets the reactance, so every balun and twisted line must get exactly the same number of turns, run after run. The parts in the photo came off a machine like this one. The 12 or 24 V input has an eFuse and reverse-polarity protection.',p:'ESP32, TMC5160 or DRV8825, TPS26600'},
+ {g:'r',t:'Sensor fusion and state estimation',who:'Personal / UCR',s:'sw',code:[['attitude','Madgwick, Mahony'],['kalman','standard, adaptive'],['','multi-model, extended'],['inputs','barometer, accelerometer'],['code','C++, MATLAB']],d:'Madgwick and Mahony attitude filters in C++, and Kalman filters that rebuild flight states from barometer and accelerometer data.',p:'C++, MATLAB, Simulink, Simscape'},
+ {g:'r',t:'Forest fire LoRa sensor node',who:'First author, 2023',s:'proto',wide:1,tall:1,img:'forest-fire-lora-node.jpg',alt:'Prototype sensor node on blue perfboard with a LoRa board and whip antenna, a small microcontroller, a switch and a magenta 3D-printed vented sensor housing',d:'Solar-powered node that watches for forest fires in the Guanacaste Conservation Area and reports over LoRa. Its gas sensor runs an AI model trained on data from a controlled burn and a test chamber. Two supercapacitors store the energy in place of a lithium cell, so the node cannot start a fire itself. It averages 3.52 mA, about 40 hours on stored charge. I presented it at GLOC 2023 in Oslo.',p:'SAMD21, Wio-E5 LoRa, BME688 with Bosch BSEC, AEM10941 solar harvester, two 250 F supercapacitors'},
+ {g:'m',t:'Maze solver robot',who:'Project lead, team of four, 2023',s:'built',img:'maze-solver-side.jpg',alt:'Small two-wheeled maze-solving robot on stacked green PCBs with a ribbon cable, in window light',d:'Micromouse robot that maps the maze with floodfill and drives with my PID control. I designed its main board: a Teensy 4.1, a dual motor driver with current sensing, two IMUs, switching regulators, reverse-polarity protection, status LEDs and a telemetry radio port. A teammate wrote the floodfill solver in Python.',p:'Teensy 4.1, DRV8833, LSM6DS3TR-C, LSM303AGR, N20 motors with quadrature encoders, IR wall sensors'},
+ {g:'m',t:'Thrust-vector motor mount',who:'UCR, team of two',s:'built',img:'tvc-motor-mount.jpg',alt:'Two renders of a red two-axis gimbal ring around a grey rocket motor, each axis driven by a blue micro servo',d:'Two-axis gimbal that steers a model rocket motor with two servos. 3D-printed parts are weaker across their layers, so we tension-tested printed specimens and designed to the weakest case. FEA under E-class motor thrust data showed 3.5 MPa peak stress, a safety factor of 5.23. The 3D-printed ABS mount tilts the motor as designed.',p:'Two micro servos, ABS printing, tensile tests, FEA'},
+ {g:'m',t:'Cycloidal gear reducer',who:'UCR Machine Elements II, team of two',s:'built',img:'cycloidal-reducer.jpg',alt:'Render of a cycloidal reducer with a blue lobed disc, brass pins and a dark printed housing on a stepper motor',d:'Compact reducer on a stepper motor. An eccentric shaft rocks a lobed disc against a ring of pins, and output pins take only the rotation. Backlash is very low and the output locks against back-driving. We built it from 3D-printed parts and brass pins.',p:'Reduction (P − L) / L, 608 and 6005 bearings, 3D-printed parts'}
+];
+const lab={built:'Built',design:'In design',sw:'Software',proto:'Prototype'};
+const card=x=>{
+const pic=x.code?`<div class="pic code" aria-hidden="true">${x.code.map(([k,v])=>`<span class="k">${esc(k)}</span><span>${esc(v)}</span>`).join('')}</div>`:x.img?`<div class="pic${x.fit?' fit':''}${x.tall?' tall':''}"><img src="images/${esc(x.img)}" alt="${esc(x.alt)}" loading="lazy"></div>`:'';
+const txt=`<h3>${esc(x.t)}</h3>
+<div class="meta"><span class="tag ${x.s}">${lab[x.s]}</span><span class="tag">${esc(x.who)}</span></div>
+<p class="desc">${esc(x.d)}</p>
+<p class="parts">${esc(x.p)}</p>`;
+return x.wide?`<article class="card wide${x.tall?' port':''}">${pic}<div class="txt">${txt}</div></article>`:`<article class="card">${pic}${txt}</article>`;};
+const groups=[['f','Flight hardware'],['r','Sensing and radio'],['m','Mechanical and robotics']];
+document.getElementById('groups').innerHTML=groups.map(([k,n])=>{const l=projects.filter(x=>x.g===k);return `<div class="ghead"><h3 class="grp">${n}</h3></div><div class="cards" aria-label="${n}">${l.map(card).join('')}</div>`}).join('');
+const jobs=[
+ {c:'Biomerics',r:'Jr. Process Engineer',w:'Jan 2026 to Nov 2026',d:'FDA and ISO 13485 catheter maker. Led a root cause study using 600 measurements from my own vision software, and executed IQ and process validation.'},
+ {c:'VelSpace',r:'Avionics Technical Expert',w:'Mar 2025 to Sep 2026',d:'Remote. Developed a flight computer for flight operations.'},
+ {c:'Medtronic',r:'Engineering Intern',w:'Nov 2024 to Mar 2025',d:'Built a set-up tool for 20+ part numbers that cut CNC set-up scrap by more than 30%.'},
+ {c:'UCR Aerospace Group',r:'Avionics and Electronics Lead',w:'Jun 2021 to present',d:'Electronics lead for ARLISS 2024 and 2025, coordinating a 5-person team, with a DFMEA for every major project.'}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div><h3>${esc(j.c)}</h3><div class="when">${esc(j.w)}</div></div><div><b>${esc(j.r)}</b><p>${esc(j.d)}</p></div></div>`).join('');
+}
+</script>
+
+<nav class="tabbar" aria-label="Sections"><a href="#featured" data-s="featured">ARLISS</a><a href="#projects" data-s="projects">Projects</a><a href="#work" data-s="work">Experience</a><a href="#contact" data-s="contact">Contact</a></nav>
+<style>
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+a,button,summary{touch-action:manipulation}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+.outcome.lite{border-color:var(--line);background:var(--mist)}
+.more>summary{display:none}
+.ghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ghead:first-child .grp{margin-top:8px}
+.mpill,.tabbar{display:none}
+.card .parts{margin-top:auto}
+@media (max-width:760px){
+  html{scroll-padding-top:12px}
+  nav.top{position:static}
+  nav.top a:not(.mpill){display:none}
+  nav.top b{flex-basis:auto}
+  nav.top .wrap{flex-wrap:nowrap;padding:8px 0}
+  nav.top a.mpill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--g);background-image:none;color:var(--on);font-weight:600;font-size:15px;transition:transform 160ms var(--ease)}
+  nav.top a.mpill:active{transform:scale(0.97);opacity:1}
+  .hero{min-height:0;padding-block:32px 36px}
+  .hero .wrap{gap:28px}
+  .acts{margin-top:24px}
+  .acts{gap:12px}
+  .acts .btn{justify-content:center}
+  .acts .btn.pri{flex:1 1 100%}
+  .acts .btn:not(.pri){flex:1 1 0;padding:0 12px}
+  .feat .lead,.rover .lead{margin-bottom:20px}
+  .feat .grid,.rgrid{gap:20px}
+  .render{margin-top:16px}
+  .render.tall img{aspect-ratio:1/1}
+  .more{margin-top:4px}
+  .more>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 12px 0 16px;border:1px solid var(--g);border-radius:12px;background:var(--mist);cursor:pointer;list-style:none;font-family:var(--disp);font-weight:700;font-size:17px;user-select:none;-webkit-user-select:none;transition:transform 160ms var(--ease),background-color 200ms ease}
+  .more>summary::-webkit-details-marker{display:none}
+  .more>summary:active{transform:scale(0.98)}
+  .more>summary .n{font-family:var(--body);font-weight:500;font-size:14px;color:var(--soft);margin-right:auto}
+  .more>summary .act{font-family:var(--body);font-size:14px;font-weight:600;color:var(--g)}
+  .more>summary::after{content:"";flex:none;width:32px;height:32px;border-radius:999px;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304140c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform 240ms var(--ease)}
+  .more[open]>summary::after{transform:rotate(180deg)}
+  .more>summary .act::before{content:"Show"}
+  .more[open]>summary .act::before{content:"Hide"}
+  .more[open]>summary{background:transparent}
+  .rover .more>summary{background:var(--tint)}
+  .rover .more[open]>summary{background:transparent}
+  .more>ul{padding:8px 0 4px}
+    .outcome{margin-top:16px}
+  .strip,.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,16px,env(safe-area-inset-left)));padding-inline:max(5vw,16px,env(safe-area-inset-left));scroll-padding-inline:max(5vw,16px,env(safe-area-inset-left))}
+  .strip::-webkit-scrollbar,.cards::-webkit-scrollbar{display:none}
+  .strip{margin-top:20px}
+  .strip>figure{flex:0 0 62%;scroll-snap-align:start}
+  .cards{padding-bottom:4px}
+  .cards>.card{flex:0 0 min(84%,340px);scroll-snap-align:start;scroll-snap-stop:always}
+  .card,.card.wide{display:flex;flex-direction:column;gap:12px;padding:0 0 20px;overflow:hidden}
+  .card>*:not(.pic):not(.txt),.card .txt>*{margin-inline:16px}
+  .card.wide .txt{display:flex;flex-direction:column;gap:12px;flex:1}
+  .card .pic,.card .pic.tall{border-radius:0;aspect-ratio:4/3;max-width:none;margin:0 0 4px}
+  .card.wide.port .pic{aspect-ratio:1/1}
+  .card .pic.tall img{object-position:50% 60%}
+  .card:not(:has(.pic)){padding-top:20px}
+  .card h3{font-size:20px}
+  .card p{font-size:15px}
+  .grp{font-size:21px;margin:32px 0 12px}
+  .sec h2{margin-bottom:8px}
+  .sec .lead{margin-bottom:8px}
+  .ways .mail{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:8px;border-radius:999px;background:var(--on);color:var(--g);text-decoration:none;font-size:17px}
+  .ways .mail:active{transform:scale(0.97);opacity:1}
+  footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;z-index:10;left:0;right:0;bottom:0;padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid var(--line)}
+  .tabbar a{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;text-decoration:none;color:var(--soft);font-size:14px;font-weight:600;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:color 200ms ease,background-color 200ms ease,transform 160ms var(--ease)}
+  .tabbar a:active{transform:scale(0.97);opacity:1}
+  .tabbar a[aria-current="true"]{color:var(--ink);background:var(--mist)}
+  .tabbar a[aria-current="true"]::before{content:"";position:absolute;top:8px;width:16px;height:4px;border-radius:2px;background:var(--g)}
+  .tabbar a[aria-current="true"]{padding-top:8px}
+}
+.mailico,.cvico{gap:8px}
+.cvico::before{content:"";flex:none;width:1.1em;height:1.1em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat}
+.mailico::before{content:"";flex:none;width:1.1em;height:1.1em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='M3.5 6.5l8.5 6.5 8.5-6.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='M3.5 6.5l8.5 6.5 8.5-6.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.ways .mail{display:inline-flex;align-items:center}
+@media (min-width:761px){.ways{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}}
+
+.more-btn{display:none}
+@media (max-width:760px){
+  .cards{align-items:stretch}
+  .card .desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+  .card.open .desc{-webkit-line-clamp:unset;display:block}
+  .more-btn{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin:-8px 16px -4px;padding:0;border:0;background:none;color:var(--g);font:600 15px/1 var(--body);cursor:pointer;user-select:none;-webkit-user-select:none}
+  .more-btn:active{opacity:.6}
+}
+.snapctl{display:none}
+@media (max-width:760px){
+  .snapctl{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .snapctl.above{margin:0 0 12px}
+  .ghead+.snapctl.above{margin-top:-4px}
+  .dots{display:flex;align-items:center;gap:8px;margin-right:auto;padding-left:4px}
+  .dots i{display:block;width:8px;height:8px;border-radius:999px;background:var(--line);transition:transform 240ms var(--ease),background-color 240ms ease}
+  .dots i.on{transform:scale(1.35);background:var(--g)}
+  .hint{font-size:14px;color:var(--soft);transition:opacity 300ms ease}
+  .hint.gone{opacity:0}
+  .arrows{display:flex;gap:8px}
+  .arrows button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid var(--g);background:var(--card);color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform 160ms var(--ease),opacity 200ms ease,border-color 200ms ease}
+  .arrows button svg{width:18px;height:18px}
+  .arrows button:active{transform:scale(0.94)}
+  .arrows button:disabled{opacity:.35;border-color:var(--line);cursor:default;transform:none}
+  .rover .hint{color:var(--nsoft)}
+  .rover .dots i{background:var(--nline)}
+  .rover .dots i.on{background:var(--g)}
+  .rover .arrows button{background:transparent;color:var(--nink)}
+  .rover .arrows button:disabled{border-color:var(--nline)}
+}
+@media (max-width:360px){.tabbar a{font-size:13px}}
+@media (max-height:500px) and (orientation:landscape){nav.top{position:static}html{scroll-padding-top:12px}}
+@media (pointer:coarse){.ways .mail{min-height:44px;display:flex;align-items:center}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.strip,.cards{scroll-snap-stop:normal}}
+</style>
+<script>
+{
+const mq=matchMedia('(max-width:760px)');
+const setMore=()=>document.querySelectorAll('details.more').forEach(d=>{d.open=!mq.matches});
+setMore();mq.addEventListener('change',setMore);
+const tabs=[...document.querySelectorAll('.tabbar a')];const map={featured:'featured',rover:'featured',projects:'projects',work:'work',contact:'contact'};
+const vis=new Map();const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.id,e.intersectionRatio));let best=null,b=0;vis.forEach((v,k)=>{if(v>b){b=v;best=k}});const cur=best&&b>0?map[best]:null;tabs.forEach(a=>a.setAttribute('aria-current',a.dataset.s===cur?'true':'false'))},{threshold:[0,.1,.25,.5,.75,1],rootMargin:'-20% 0px -35% 0px'});
+['featured','rover','projects','work','contact'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+}
+{
+const mq=matchMedia('(max-width:760px)');const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const ico=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+document.querySelectorAll('.cards,.strip').forEach((t,ti)=>{
+  const n=t.children.length;const name=(t.getAttribute('aria-label')||'photos').toLowerCase();const first=ti===0||(t.classList.contains('cards')&&!document.querySelector('.snapctl.above .hint'));
+  const c=document.createElement('div');c.className='snapctl';
+  c.innerHTML=`<div class="dots" aria-hidden="true">${'<i></i>'.repeat(n)}</div>${first?'<span class="hint">Swipe or tap the arrows</span>':''}<div class="arrows"><button type="button" aria-label="Previous in ${name}">${ico('M15 18l-6-6 6-6')}</button><button type="button" aria-label="Next in ${name}">${ico('M9 6l6 6-6 6')}</button></div>`;
+  if(t.classList.contains('cards')){c.classList.add('above');t.before(c)}else t.after(c);const dots=[...c.querySelectorAll('.dots i')];const [prev,next]=c.querySelectorAll('button');const hint=c.querySelector('.hint');
+  let i=0;
+  const idx=()=>{const max=t.scrollWidth-t.clientWidth;if(t.scrollLeft>=max-2)return n-1;const x0=t.children[0].offsetLeft;let best=0,d=1e9;[...t.children].forEach((el,k)=>{const dd=Math.abs(el.offsetLeft-x0-t.scrollLeft);if(dd<d){d=dd;best=k}});return best};
+  const paint=()=>{i=idx();dots.forEach((d,k)=>d.classList.toggle('on',k===i));prev.disabled=i===0;next.disabled=i===n-1};
+  const go=k=>{k=Math.max(0,Math.min(n-1,k));t.scrollTo({left:t.children[k].offsetLeft-t.children[0].offsetLeft,behavior:calm.matches?'auto':'smooth'})};
+  prev.addEventListener('click',()=>go(i-1));next.addEventListener('click',()=>go(i+1));
+  let raf=0;t.addEventListener('scroll',()=>{if(hint&&t.scrollLeft>60)hint.classList.add('gone');if(raf)return;raf=requestAnimationFrame(()=>{raf=0;paint()})},{passive:true});
+  paint();
+  if(!calm.matches){let touched=false;t.addEventListener('pointerdown',()=>{touched=true},{once:true});
+    const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting||!mq.matches)return;io.disconnect();setTimeout(()=>{if(touched||t.scrollLeft>0)return;t.style.scrollSnapType='none';t.scrollTo({left:48,behavior:'smooth'});setTimeout(()=>{t.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>{t.style.scrollSnapType=''},500)},480)},400)},{threshold:.5});io.observe(t)}
+});
+}
+
+{
+const mq=matchMedia('(max-width:760px)');
+const setup=()=>{document.querySelectorAll('.card').forEach(c=>{const d=c.querySelector('.desc');let b=c.querySelector('.more-btn');
+  if(!mq.matches){c.classList.remove('open');b&&b.remove();return}
+  if(b||c.classList.contains('open'))return;
+  if(d.scrollHeight<=d.clientHeight+2)return;
+  b=document.createElement('button');b.type='button';b.className='more-btn';b.textContent='Read more';b.setAttribute('aria-expanded','false');
+  d.after(b);b.addEventListener('click',()=>{const o=c.classList.toggle('open');b.textContent=o?'Show less':'Read more';b.setAttribute('aria-expanded',String(o))})})};
+setup();mq.addEventListener('change',setup);addEventListener('load',setup);
+}
+</script>
+</body>
+</html>
