@@ -113,6 +113,14 @@ nav.top a:focus-visible,nav.top a:active{color:var(--g)}
 .render{margin:24px 0 0;background:var(--frame);border-radius:12px;overflow:hidden}
 .render img{display:block;width:100%;height:auto}
 .render.tall img{aspect-ratio:4/5;object-fit:cover}
+.fold{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.fold h3{font-size:22px;margin:0 0 8px}
+.fold p{margin:0 0 8px;color:var(--soft)}
+.fold .cap{font-size:14px;margin:0}
+.fold .render{position:relative;margin:0}
+.fold img{aspect-ratio:4/3;object-fit:cover}
+@media(max-width:1000px){.fold{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fold-txt{grid-column:1/-1}}
+.badge{position:absolute;left:12px;top:12px;font:600 13px/1 var(--body);padding:8px 12px;border-radius:999px;background:var(--night);color:var(--nink)}
 .photo{border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--soft);font-size:14px;min-height:140px;text-align:center;padding:12px;background:var(--mist)}
 </style>
 <section id="featured" class="feat band"><div class="wrap">
@@ -123,7 +131,7 @@ nav.top a:focus-visible,nav.top a:active{color:var(--g)}
     <div class="chain">
       <h3>Power and signal path</h3>
       <div class="row"><span class="node">Battery</span><span class="arrow">→</span><span class="node">Buck-boost</span><span class="arrow">→</span><span class="node">3.3 V</span><span class="arrow">→</span><span class="node">LDO</span><span class="arrow">→</span><span class="node hot">1.8 V sensor core</span></div>
-      <div class="row"><span class="node">RP2040</span><span class="arrow">↔</span><span class="node">Level shifter</span><span class="arrow">↔</span><span class="node hot">Heart rate sensor</span></div>
+      <div class="row"><span class="node">RP2350</span><span class="arrow">↔</span><span class="node">Level shifter</span><span class="arrow">↔</span><span class="node hot">Heart rate sensor</span></div>
       <figure class="render tall"><img src="images/arliss-2025-drone.jpg" width="1050" height="1400" loading="lazy" alt="The ARLISS 2025 drone El Yigüirro held in a hand: carbon arms, four motors, a GPS module and the flight electronics stack"></figure>
     </div>
     <div>
@@ -132,12 +140,21 @@ nav.top a:focus-visible,nav.top a:active{color:var(--g)}
         <li><b>Biosensor</b>MAX30102 optical PPG sensor for heart rate and SpO2, with its core on a separate 1.8 V rail and the LEDs on 3.3 V. I wrote the sensor firmware.</li>
         <li><b>Sensors</b>LSM6DSO32 IMU (±32 g), BMP388 barometer, LTR-303ALS ambient light sensor.</li>
         <li><b>Telemetry and logging</b>Seeed Wio-E5 LoRa module on a U.FL connector, and SD NAND logging. For team telemetry I used a VNA to choose and adjust the antennas.</li>
-        <li><b>Outputs</b>Two MOSFET pyro channels with voltage sense, servo output, buzzer.</li>
-        <li><b>Airframe</b>Foldable frame with a mechanism that unfolds it. I co-designed the frame.</li>
+        <li><b>Outputs</b>Two MOSFET channels fire the release that frees the drone after landing, with continuity checks. Also voltage sense, a servo output and a buzzer.</li>
+        <li><b>Drone side</b>A SpeedyBee F405 flight controller flies it and talks to my board over UART.</li>
       </ul></details>
-      <div class="outcome lite"><b>Results</b>Heart rate within 2 bpm of a smartwatch on the bench, and 12 km of range for the drone. One fab run produced five boards.</div>
+      <div class="outcome lite"><b>Results</b>Heart rate within 2 bpm of a smartwatch on the bench. Range extrapolated from flight data to about 12 km, above the 8 km design estimate. One fab run produced five boards.</div>
       <figure class="render tall"><img src="images/arliss-2025-board-batch.jpg" width="1050" height="1400" loading="lazy" alt="Five assembled blue mission controller boards still in their fab panels, each with a serial number, before the LoRa modules were fitted"></figure>
     </div>
+  </div>
+  <div class="fold">
+    <div class="fold-txt">
+      <h3>Foldable, built for efficiency</h3>
+      <p>The arms fold to fit inside the rocket, and a mechanism unfolds them for flight. Even with the fold, it was designed for efficiency: I picked 1900 KV motors on full 5-inch props and a 21700 Li-ion pack over LiPo for energy, for a calculated 28 min hover. I co-designed the frame.</p>
+      <p class="cap">Renders from the design review.</p>
+    </div>
+      <figure class="render"><img src="images/arliss-2025-drone-render-folded.jpg" width="1200" height="750" loading="lazy" alt="CAD render of the drone folded into a compact box on cracked desert ground, arms and propellers tucked against the body"><span class="badge">Folded</span></figure>
+      <figure class="render"><img src="images/arliss-2025-drone-render-unfolded.jpg" width="1200" height="750" loading="lazy" alt="CAD render of the drone unfolded: four carbon arms with motors and propellers, a green electronics block on top and four 21700 cells inside the body"><span class="badge">Unfolded</span></figure>
   </div>
 </div></section>
 
@@ -348,6 +365,9 @@ a,button,summary{touch-action:manipulation}
   .feat .grid,.rgrid{gap:20px}
   .render{margin-top:16px}
   .render.tall img{aspect-ratio:1/1}
+  .fold{margin-top:28px;gap:8px}
+  .fold-txt{margin-bottom:4px}
+  .badge{left:8px;top:8px;padding:6px 8px;font-size:12px}
   .more{margin-top:4px}
   .more>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 12px 0 16px;border:1px solid var(--g);border-radius:12px;background:var(--mist);cursor:pointer;list-style:none;font-family:var(--disp);font-weight:700;font-size:17px;user-select:none;-webkit-user-select:none;transition:transform 160ms var(--ease),background-color 200ms ease}
   .more>summary::-webkit-details-marker{display:none}
